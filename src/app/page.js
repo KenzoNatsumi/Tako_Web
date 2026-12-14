@@ -1,7 +1,7 @@
 import LensConverter from "@/components/LensConverter/LensConverter";
 
 export const metadata = {
-  title: "Công Cụ Quy Đổi Độ Cận Kính Gọng Sang Độ Lens Chuẩn Xác",
+  title: "HI TAKO - Công Cụ Quy Đổi Độ Cận Kính Gọng Sang Độ Lens Chuẩn Xác",
   description:
     "Nhập thông số SPH và CYL trên phiếu đo mắt để tính ngay độ kính áp tròng (lens) phù hợp cho cả 2 mắt.",
 };
