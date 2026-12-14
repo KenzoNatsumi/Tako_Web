@@ -31,7 +31,7 @@ export default function Footer() {
               <strong>Địa chỉ:</strong> Phòng E2 đối diện (97/48/1 đường số 8, phường Tăng Nhơn Phú, TP.HCM)
             </li>
             <li>
-              <strong>Giờ mở cửa:</strong> 09:00 – 21:00 (vui lòng hẹn trước khi đến)
+              <strong>Giờ mở cửa:</strong> 09:00 – 21:00 (vui lòng hẹn trước khi đến) email
             </li>
           </ul>
         </div>
