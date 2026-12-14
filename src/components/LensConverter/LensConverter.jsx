@@ -204,48 +204,7 @@ export default function LensConverter() {
         <ReceiptPreview od={od} os={os} activeField={activeField} />
       </div>
 
-      <div className={styles.resultGrid}>
-        {renderEyeResult("Kết quả Mắt Phải (OD)", odResult)}
-        {renderEyeResult("Kết quả Mắt Trái (OS)", osResult)}
-      </div>
-
-      <div className={styles.summaryBanner}>
-        <div className={styles.summaryContent}>
-          <div className={styles.summaryTitle}>Độ lens khuyến nghị nên sử dụng</div>
-          <div className={styles.summaryEyes}>
-            <div className={styles.summaryEyeItem}>
-              <span className={styles.summaryEyeTitle}>Mắt Phải (OD):</span>
-              <span className={styles.summaryEyeVal}>{finalOdPower}</span>
-            </div>
-            <div className={styles.summaryEyeItem}>
-              <span className={styles.summaryEyeTitle}>Mắt Trái (OS):</span>
-              <span className={styles.summaryEyeVal}>{finalOsPower}</span>
-            </div>
-          </div>
-          <p className={styles.summaryHint}>
-            Cần tư vấn thêm về đường kính (DIA), độ ẩm hay loại lens phù hợp với mắt? Nhắn tin trực tiếp cho Fanpage nhé.
-          </p>
-        </div>
-
-        <div className={styles.bannerActions}>
-          <button
-            type="button"
-            className={styles.copyBtn}
-            onClick={handleCopyResult}
-          >
-            {copied ? "Đã copy thông số!" : "Copy kết quả"}
-          </button>
-
-          <a
-            href={fanpageUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.fbBtn}
-          >
-            Inbox Fanpage tư vấn
-          </a>
-        </div>
-      </div>
+      
 
       <div className={styles.guideSection}>
         <h2 className={styles.guideTitle}>Nguyên lý tính toán 2 bước chuẩn nhãn khoa</h2>
