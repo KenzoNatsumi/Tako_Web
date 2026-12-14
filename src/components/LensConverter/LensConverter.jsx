@@ -135,7 +135,7 @@ export default function LensConverter() {
         <span className={styles.badge}>CÔNG CỤ QUY ĐỔI QUANG HỌC</span>
         <h1 className={styles.title}>Quy Đổi Độ Cận Kính Gọng Sang Độ Lens</h1>
         <p className={styles.subtitle}>
-          Nhập thông số từ phiếu đo mắt để biết chính xác độ kính áp tròng phù hợp cho từng bên mắt.
+          Lưu ý: Công cụ này chỉ mang tính chất tham khảo
         </p>
       </header>
 
