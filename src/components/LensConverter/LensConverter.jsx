@@ -6,17 +6,18 @@ import {
   CYL_OPTIONS,
   lookupLensPrescription,
 } from "@/data/lensConversionData";
+import ReceiptPreview from "./ReceiptPreview";
 import styles from "./LensConverter.module.css";
 
 export default function LensConverter() {
-  const [od, setOd] = useState({ sph: "2.50", cyl: "0.75" });
-  const [os, setOs] = useState({ sph: "2.00", cyl: "0.00" });
+  const [od, setOd] = useState({ sph: "0.00", cyl: "0.00" });
+  const [os, setOs] = useState({ sph: "0.00", cyl: "0.00" });
   const [stepMode, setStepMode] = useState("coarse");
   const [activeField, setActiveField] = useState(null);
   const [copied, setCopied] = useState(false);
 
   const fanpageUrl =
-    process.env.NEXT_PUBLIC_FANPAGE_URL || "https://www.facebook.com";
+    process.env.NEXT_PUBLIC_FANPAGE_URL || "https://www.facebook.com/HiTako0210";
 
   const odResult = useMemo(() => lookupLensPrescription(od.sph, od.cyl), [od]);
   const osResult = useMemo(() => lookupLensPrescription(os.sph, os.cyl), [os]);
@@ -199,7 +200,6 @@ export default function LensConverter() {
             </div>
           </div>
         </div>
-
       </div>
 
       <div className={styles.resultGrid}>
@@ -207,24 +207,37 @@ export default function LensConverter() {
         {renderEyeResult("Kết quả Mắt Trái (OS)", osResult)}
       </div>
 
+      {/* Công thức quang học */}
       <div className={styles.guideSection}>
-        <h2 className={styles.guideTitle}>Với người cận + loạn, độ lens được tính qua 2 bước</h2>
-        <div className={styles.formulaGrid}>
-          <div className={styles.formulaCard}>
-            <span className={styles.formulaStep}>Bước 1: Độ cận tương đương</span>
-            <p className={styles.formulaMath}>Độ cận tương đương = Độ cận + (Độ loạn / 2)</p>
-            <p className={styles.powerSub}>
-              Gộp một nửa độ loạn vào độ cận để quy về thấu kính cầu tương đương khi dùng lens mềm thông thường.
+        <p className={styles.guideTitle}>
+          Với người <strong className={styles.guideHighlight}>cận + loạn</strong>, độ lens được tính qua 2 bước:
+        </p>
+
+        <div className={styles.formulaList}>
+          <div className={styles.formulaRow}>
+            <span className={styles.formulaNum}>1</span>
+            <p className={styles.formulaText}>
+              Độ cận tương đương ={" "}
+              <strong className={styles.guideHighlight}>
+                Độ cận + (Độ loạn / 2)
+              </strong>
             </p>
           </div>
-          <div className={styles.formulaCard}>
-            <span className={styles.formulaStep}>Bước 2: Độ lens</span>
-            <p className={styles.formulaMath}>Độ lens = Độ cận tương đương / (1 - 0.012 × Độ cận tương đương)</p>
-            <p className={styles.powerSub}>
-              Kính gọng cách giác mạc ~12mm trong khi lens áp sát mắt, do đó từ -4.00 trở lên độ lens cần giảm nhẹ để không bị chói, nhức mắt.
+
+          <div className={styles.formulaRow}>
+            <span className={styles.formulaNum}>2</span>
+            <p className={styles.formulaText}>
+              Độ lens ={" "}
+              <strong className={styles.guideHighlight}>
+                Độ cận tương đương / (1 - 0.012 × Độ cận tương đương)
+              </strong>
             </p>
           </div>
         </div>
+
+        <p className={styles.guideNote}>
+          Đây là công thức tham khảo; công cụ ở trên đã tự tính sẵn cho bạn.
+        </p>
       </div>
     </section>
   );

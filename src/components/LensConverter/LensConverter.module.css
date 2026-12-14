@@ -472,6 +472,49 @@
   margin: 0 0 1rem;
 }
 
+.guideHighlight {
+  color: #ec4899;
+  font-weight: 700;
+}
+
+.formulaList {
+  display: flex;
+  flex-direction: column;
+}
+
+.formulaRow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 0;
+}
+
+.formulaRow + .formulaRow {
+  border-top: 1px dashed #fbcfe8;
+}
+
+.formulaNum {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background: #ec4899;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(236, 72, 153, 0.25);
+}
+
+.formulaText {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
 .formulaGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -511,4 +554,11 @@
   .container * {
     transition: none !important;
   }
+}
+
+.guideNote {
+  margin: 0.65rem 0 0;
+  font-size: 0.7rem;
+  color: #64748b;
+  line-height: 1.45;
 }
