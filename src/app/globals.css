@@ -16,6 +16,19 @@ body {
   flex-direction: column;
 }
 
+.app-wrapper::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("/logo3.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: min(65vw, 700px);
+  opacity: 0.08;
+}
+
 .app-main {
   flex: 1;
 }
