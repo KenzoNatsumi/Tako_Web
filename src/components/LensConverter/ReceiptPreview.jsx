@@ -13,7 +13,6 @@ export default function ReceiptPreview({ od, os, activeField }) {
         <div>
           <div className={styles.receiptBrand}>ĐỐI CHIẾU PHIẾU ĐO KHÚC XẠ</div>
         </div>
-        <span className={styles.receiptSub}>VD: 12.0 mm</span>
       </div>
 
       <table className={styles.receiptTable}>

@@ -15,14 +15,15 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .logoWrap {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.65rem;
   text-decoration: none;
+  min-width: 0;
 }
 
 .logoImg {
@@ -31,11 +32,13 @@
   max-width: 140px;
   object-fit: contain;
   border-radius: 8px;
+  flex-shrink: 0;
 }
 
 .logoFallbackIcon {
   width: 40px;
   height: 40px;
+  flex-shrink: 0;
   border-radius: 12px;
   background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
   color: #ffffff;
@@ -49,6 +52,7 @@
 .logoTextGroup {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .logoName {
@@ -64,9 +68,18 @@
   font-weight: 600;
   color: #9d174d;
   opacity: 0.75;
+  line-height: 1.3;
+}
+
+.navActions {
+  flex-shrink: 0;
 }
 
 .navFbBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
   background: #ec4899;
   color: #ffffff;
   text-decoration: none;
@@ -195,5 +208,35 @@
   .footerInner {
     grid-template-columns: 1fr;
     gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .navInner {
+    padding: 0.7rem 0.9rem;
+    gap: 0.5rem;
+  }
+
+  .logoImg {
+    height: 36px;
+  }
+
+  .logoFallbackIcon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+
+  .logoName {
+    font-size: 0.95rem;
+  }
+
+  .logoTagline {
+    font-size: 0.65rem;
+  }
+
+  .navFbBtn {
+    font-size: 0.76rem;
+    padding: 0.48rem 0.85rem;
   }
 }
