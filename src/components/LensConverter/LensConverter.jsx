@@ -36,25 +36,6 @@ export default function LensConverter() {
     setOs({ ...od });
   };
 
-  const handleCopyResult = async () => {
-    const stepText =
-      stepMode === "fine" ? "bước 0.25 (trong suốt)" : "bước 0.50 (lens màu)";
-    const summaryText = [
-      `Kết quả quy đổi độ lens (${stepText}):`,
-      `- Mắt phải (OD): ${finalOdPower} (Phiếu: SPH -${od.sph}, CYL -${od.cyl})`,
-      `- Mắt trái (OS): ${finalOsPower} (Phiếu: SPH -${os.sph}, CYL -${os.cyl})`,
-      `Nhờ shop tư vấn thêm giúp mình dòng lens phù hợp với độ này nhé!`,
-    ].join("\n");
-
-    try {
-      await navigator.clipboard.writeText(summaryText);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    } catch {
-      alert(summaryText);
-    }
-  };
-
   const renderEyeInput = (eyeKey, label, badge, values, setter) => (
     <div className={styles.eyeCard}>
       <div className={styles.eyeHeader}>
@@ -161,7 +142,7 @@ export default function LensConverter() {
       <div className={styles.topGrid}>
         <div className={styles.inputPanel}>
           <div className={styles.panelHeader}>
-            <h2 className={styles.panelTitle}>1. Nhập thông số từ phiếu đo mắt</h2>
+            <h2 className={styles.panelTitle}>Nhập thông số từ phiếu đo mắt</h2>
             <button
               type="button"
               className={styles.syncBtn}
@@ -186,7 +167,7 @@ export default function LensConverter() {
                 }`}
                 onClick={() => setStepMode("coarse")}
               >
-                Bước nhảy 0.50 (Lens màu)
+                Bước nhảy 0.50
               </button>
               <button
                 type="button"
@@ -195,11 +176,13 @@ export default function LensConverter() {
                 }`}
                 onClick={() => setStepMode("fine")}
               >
-                Bước nhảy 0.25 (Lens trong suốt)
+                Bước nhảy 0.25
               </button>
             </div>
           </div>
         </div>
+
+        <ReceiptPreview od={od} os={os} activeField={activeField} />
       </div>
 
       <div className={styles.resultGrid}>

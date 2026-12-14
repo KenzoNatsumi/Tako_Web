@@ -11,8 +11,7 @@ export default function ReceiptPreview({ od, os, activeField }) {
     <div className={styles.receiptCard}>
       <div className={styles.receiptTop}>
         <div>
-          <div className={styles.receiptBrand}>HUVITZ AUTO REFRACTOMETER</div>
-          <div className={styles.receiptModel}>HRK-8000A • PHIẾU ĐO KHÚC XẠ</div>
+          <div className={styles.receiptBrand}>ĐỐI CHIẾU PHIẾU ĐO KHÚC XẠ</div>
         </div>
         <span className={styles.receiptSub}>VD: 12.0 mm</span>
       </div>
@@ -21,7 +20,7 @@ export default function ReceiptPreview({ od, os, activeField }) {
         <thead>
           <tr>
             <th>MẮT</th>
-            <th>SPH (Cầu)</th>
+            <th>SPH (Cận)</th>
             <th>CYL (Loạn)</th>
             <th>AXIS (Trục)</th>
           </tr>
