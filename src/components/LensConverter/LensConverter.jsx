@@ -6,7 +6,6 @@ import {
   CYL_OPTIONS,
   lookupLensPrescription,
 } from "@/data/lensConversionData";
-import ReceiptPreview from "./ReceiptPreview";
 import styles from "./LensConverter.module.css";
 
 export default function LensConverter() {
@@ -201,24 +200,26 @@ export default function LensConverter() {
           </div>
         </div>
 
-        <ReceiptPreview od={od} os={os} activeField={activeField} />
       </div>
 
-      
+      <div className={styles.resultGrid}>
+        {renderEyeResult("Kết quả Mắt Phải (OD)", odResult)}
+        {renderEyeResult("Kết quả Mắt Trái (OS)", osResult)}
+      </div>
 
       <div className={styles.guideSection}>
-        <h2 className={styles.guideTitle}>Nguyên lý tính toán 2 bước chuẩn nhãn khoa</h2>
+        <h2 className={styles.guideTitle}>Với người cận + loạn, độ lens được tính qua 2 bước</h2>
         <div className={styles.formulaGrid}>
           <div className={styles.formulaCard}>
-            <span className={styles.formulaStep}>Bước 1: Cầu tương đương (SE)</span>
-            <p className={styles.formulaMath}>SE = SPH + (CYL / 2)</p>
+            <span className={styles.formulaStep}>Bước 1: Độ cận tương đương</span>
+            <p className={styles.formulaMath}>Độ cận tương đương = Độ cận + (Độ loạn / 2)</p>
             <p className={styles.powerSub}>
               Gộp một nửa độ loạn vào độ cận để quy về thấu kính cầu tương đương khi dùng lens mềm thông thường.
             </p>
           </div>
           <div className={styles.formulaCard}>
-            <span className={styles.formulaStep}>Bước 2: Bù trừ khoảng cách đỉnh</span>
-            <p className={styles.formulaMath}>Fc = SE / (1 - 0.012 × SE)</p>
+            <span className={styles.formulaStep}>Bước 2: Độ lens</span>
+            <p className={styles.formulaMath}>Độ lens = Độ cận tương đương / (1 - 0.012 × Độ cận tương đương)</p>
             <p className={styles.powerSub}>
               Kính gọng cách giác mạc ~12mm trong khi lens áp sát mắt, do đó từ -4.00 trở lên độ lens cần giảm nhẹ để không bị chói, nhức mắt.
             </p>
